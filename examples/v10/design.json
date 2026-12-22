@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "scope": "Static comparison of the previous v10 body with the torso redesign. The full body here excludes the head, hands and feet.",
+  "constraints": "Preserve the existing joins outside the torso. The 16 triangles are intentional diagonal splits. Inspect the model without editing it.",
+  "pose_required": false,
+  "ply_sha256": "3f8d3ed5f291eb62c89802d5bf2a56d233fdbe672caa6e9d803b6bc536a8564d",
+  "crop": [
+    [
+      -142,
+      -110,
+      -32
+    ],
+    [
+      142,
+      110,
+      505
+    ]
+  ],
+  "regions": [
+    {
+      "name": "Scapula and posterior axillary fold",
+      "bounds": [
+        [
+          -120,
+          20,
+          307
+        ],
+        [
+          120,
+          105,
+          445
+        ]
+      ],
+      "anatomy": "Locate the inferior angle of the scapula and the change in volume at the posterior axillary fold against the broader rib cage.",
+      "path": "Trace both sides from the nape down the medial scapular border and turn around the inferior angle toward the rear fold of the armpit.",
+      "shading": "Check the highlight at the inferior angle from a rear three-quarter view for a kink or a pinch.",
+      "rigging": "Anticipate compression behind the armpit and a moving scapular plane as the arm rises.",
+      "test_pose": "Compare the arm at rest, raised forward and overhead.",
+      "choice": "Separate the scapular route from the rib loop to allow them to move differently."
+    },
+    {
+      "name": "Ribs and flank",
+      "bounds": [
+        [
+          -112,
+          -97,
+          182
+        ],
+        [
+          112,
+          96,
+          306
+        ]
+      ],
+      "anatomy": "Identify the soft transition from the costal margin to the abdomen.",
+      "path": "Trace the loop from the costal arch across the flank to the back of the rib cage.",
+      "shading": "Check the long reflection on the flank and the transition into the upper abdomen for abrupt bends.",
+      "rigging": "Allow space for compression on the inside of a side bend and stretch on the outside.",
+      "test_pose": "Compare lateral flexion with axial rotation.",
+      "choice": "Follow the changing slope between the chest and waist. A level ring would cut across the form."
+    },
+    {
+      "name": "Waist and gluteal region",
+      "bounds": [
+        [
+          -126,
+          9,
+          18
+        ],
+        [
+          126,
+          105,
+          194
+        ]
+      ],
+      "anatomy": "Follow the hollow of the lower back over the rear pelvis to the two gluteal masses.",
+      "path": "Trace the paraspinal paths, pelvic rim and outer and lower gluteal contours separately.",
+      "shading": "Distinguish small ripples on the upper buttock from the intended central cleft in a rear three-quarter view.",
+      "rigging": "Expect posterior stretch and anterior compression at the hip when sitting.",
+      "test_pose": "Check hip flexion, sitting and abduction.",
+      "choice": "Even out spacing tangentially above the gluteal masses while preserving the depth of the cleft and lower fold."
+    },
+    {
+      "name": "Lower abdomen and groin",
+      "bounds": [
+        [
+          -126,
+          -105,
+          0
+        ],
+        [
+          126,
+          -16,
+          184
+        ]
+      ],
+      "anatomy": "Distinguish the lower abdominal bulge from the plane linking the front of the pelvis to the upper thigh.",
+      "path": "Trace the split below the navel into the two groin paths toward the hips.",
+      "shading": "Check the lower abdomen from a front three-quarter view for a false crease.",
+      "rigging": "Anticipate compression in front of the hip and twisting on the inner thigh during flexion.",
+      "test_pose": "Compare walking, deep sitting and hip abduction.",
+      "choice": "Spread the flow into the thighs and keep poles clear of the center of the fold."
+    }
+  ]
+}

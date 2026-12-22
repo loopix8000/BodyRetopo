@@ -1,0 +1,272 @@
+[
+  {
+    "number": 1,
+    "title": "Body proportions",
+    "scene": "01 · Body proportions",
+    "angle": "Front",
+    "file": "02.png",
+    "labels": [
+      "Clavicle level",
+      "Pelvis",
+      "Knee level"
+    ],
+    "observation": "Trace the tilt of the clavicles and pelvis separately. Compare the height of the two knees.",
+    "design": "Measure the torso and limbs separately. Repeating one spacing along the entire body can leave too little room around the joints.",
+    "pose": "Lower the arms and bend one knee. Check that the torso and legs retain their volume."
+  },
+  {
+    "number": 2,
+    "title": "Neck",
+    "scene": "02 · Neck",
+    "angle": "Front three-quarter",
+    "file": "03.png",
+    "labels": [
+      "Sternocleidomastoid",
+      "Trapezius",
+      "Clavicle"
+    ],
+    "observation": "The sternocleidomastoid runs from behind the ear toward the sternum and clavicle.",
+    "design": "Find where the neck widens into the shoulders. Let the prominent diagonal at the front soften as it approaches the clavicle.",
+    "pose": "Turn the head and tilt it forward. Look for overlap under the chin and stretching at the back."
+  },
+  {
+    "number": 3,
+    "title": "Clavicle",
+    "scene": "03 · Clavicle",
+    "angle": "Front from above",
+    "file": "04.png",
+    "labels": [
+      "Clavicle",
+      "Sternum",
+      "Anterior neck line"
+    ],
+    "observation": "The inner end of the clavicle meets the sternum. The outer end meets the acromion.",
+    "design": "Compare the height of both ends with the middle. If a thin highlight breaks as it travels along the ridge, adjust the spacing of adjacent rows.",
+    "pose": "Reach forward and check whether the motion pulls the notch at the base of the neck."
+  },
+  {
+    "number": 4,
+    "title": "Shoulder",
+    "scene": "04 · Shoulder",
+    "angle": "Front three-quarter",
+    "file": "05.png",
+    "labels": [
+      "Deltoid",
+      "Acromion",
+      "Upper arm axis"
+    ],
+    "observation": "Locate the acromion and trace how the deltoid narrows toward the upper arm.",
+    "design": "Carry the flow over the widest part of the shoulder and into the arm. Keep sudden reductions in loop count away from the crest of a strong highlight.",
+    "pose": "Raise the arm to the side. Watch for flattening at the shoulder and pinching in the armpit."
+  },
+  {
+    "number": 5,
+    "title": "Axilla",
+    "scene": "05 · Axilla",
+    "angle": "Oblique view from below",
+    "file": "06.png",
+    "labels": [
+      "Anterior fold",
+      "Posterior fold",
+      "Axillary hollow"
+    ],
+    "observation": "The anterior fold follows the pectoralis major. The posterior fold includes the latissimus dorsi and teres major.",
+    "design": "Trace the paths arriving from the chest and back separately. If several poles meet in the deepest part of the fold, test moving them outward one row at a time.",
+    "pose": "Raise and lower the arm. Check for edges that cross between adjacent skin surfaces."
+  },
+  {
+    "number": 6,
+    "title": "Chest and rib cage",
+    "scene": "06 · Chest and rib cage",
+    "angle": "Front three-quarter",
+    "file": "07.png",
+    "labels": [
+      "Pectoral direction",
+      "Lower rib cage",
+      "Lower curve"
+    ],
+    "observation": "The left plate shows the relationship between the pectoralis major and ribs. Read the soft tissue from the surface on the right.",
+    "design": "Locate where the lower curve turns back into the torso. Check whether crowded loops create an isolated glint on a broad surface.",
+    "pose": "Raise and lower the arm. Watch the pull along the outer chest and the front of the armpit."
+  },
+  {
+    "number": 7,
+    "title": "Back and scapula",
+    "scene": "07 · Back and scapula",
+    "angle": "Back",
+    "file": "08.png",
+    "labels": [
+      "Trapezius",
+      "Scapula",
+      "Spinal axis"
+    ],
+    "observation": "The trapezius covers the scapula. The left illustration exposes different layers on each side to show their relationship.",
+    "design": "Separate the turn around the inferior angle from the loop around the rib cage. Where the bone barely shows through, spread the turn over several edges.",
+    "pose": "Reach forward. Compare the outward motion of the shoulder blades with the highlight near the spine."
+  },
+  {
+    "number": 8,
+    "title": "Abdomen",
+    "scene": "08 · Abdomen",
+    "angle": "Front",
+    "file": "09.png",
+    "labels": [
+      "Linea alba",
+      "External oblique",
+      "Navel"
+    ],
+    "observation": "The linea alba lies between the two rectus abdominis muscles. The navel is a local surface landmark.",
+    "design": "Preserve the broad central flow and adjust density near the navel. Distribute the connections so the small patch does not pull the surrounding abdomen.",
+    "pose": "Bend the torso forward. Check where horizontal folds meet compression above and below the navel."
+  },
+  {
+    "number": 9,
+    "title": "Waist and flank",
+    "scene": "09 · Waist and flank",
+    "angle": "Side three-quarter",
+    "file": "10.png",
+    "labels": [
+      "Lower ribs",
+      "Iliac crest",
+      "Flank diagonal"
+    ],
+    "observation": "The external oblique descends diagonally from the lower ribs toward the pelvis.",
+    "design": "Allow the costal margin and narrowest waist to sit at different heights. Follow the long highlight down the flank to the top of the pelvis.",
+    "pose": "Bend to one side. Compare compression on the inside with stretch on the opposite side."
+  },
+  {
+    "number": 10,
+    "title": "Pelvis",
+    "scene": "10 · Pelvis",
+    "angle": "Front three-quarter",
+    "file": "11.png",
+    "labels": [
+      "Iliac crest",
+      "Greater trochanter",
+      "Groin crease"
+    ],
+    "observation": "Distinguish the upper rim of the pelvis from the greater trochanter of the femur below it.",
+    "design": "Carry flow from the lower abdomen through the groin into the thigh loops. Consider moving poles away from the strongest compression at the front.",
+    "pose": "Sit down and spread the legs. Check the front fold and the pull on the outer hip separately."
+  },
+  {
+    "number": 11,
+    "title": "Gluteal region",
+    "scene": "11 · Gluteal region",
+    "angle": "Rear three-quarter",
+    "file": "12.png",
+    "labels": [
+      "Gluteus maximus",
+      "Gluteus medius",
+      "Gluteal fold"
+    ],
+    "observation": "The lower edge of the gluteus maximus and the visible gluteal fold follow different curves.",
+    "design": "Preserve the hollow beside the sacrum and look for breaks in the outer highlight. Trace the gluteal fold only as far as the crease remains visible.",
+    "pose": "Test a deep seated pose. Watch how far the back surface stretches and where the lower fold moves."
+  },
+  {
+    "number": 12,
+    "title": "Upper arm",
+    "scene": "12 · Upper arm",
+    "angle": "Front along the arm",
+    "file": "13.png",
+    "labels": [
+      "Biceps brachii",
+      "Triceps brachii",
+      "Brachialis"
+    ],
+    "observation": "The brachialis lies beneath the biceps brachii. The visibility of its border depends on the pose.",
+    "design": "Take sections perpendicular to the upper arm. Use the long highlight from shoulder to elbow to decide where to reduce the number of rows.",
+    "pose": "Bend the elbow and rotate the upper arm. Check whether the crease spreads into the shoulder."
+  },
+  {
+    "number": 13,
+    "title": "Elbow",
+    "scene": "13 · Elbow",
+    "angle": "Back along the arm",
+    "file": "14.png",
+    "labels": [
+      "Olecranon",
+      "Epicondyles",
+      "Triceps brachii"
+    ],
+    "observation": "The triceps tendon attaches to the olecranon of the ulna.",
+    "design": "Leave enough length along the back of the elbow to stretch during flexion. Spread changes in flow around the bony landmarks.",
+    "pose": "Flex the elbow deeply. Check for loss of volume at the tip and overlap on the inside."
+  },
+  {
+    "number": 14,
+    "title": "Forearm and wrist",
+    "scene": "14 · Forearm and wrist",
+    "angle": "Front along the arm",
+    "file": "15.png",
+    "labels": [
+      "Radial side",
+      "Ulnar side",
+      "Wrist loop"
+    ],
+    "observation": "The radius is on the thumb side. Tendons become more prominent near the wrist.",
+    "design": "Distinguish the lengthwise curves of the forearm from the wrist seam. Space the rows so rotation is distributed over several loops.",
+    "pose": "Turn the palm up and down. Look for a sudden twist or break in the long highlight."
+  },
+  {
+    "number": 15,
+    "title": "Thigh",
+    "scene": "15 · Thigh",
+    "angle": "Front and inner side",
+    "file": "16.png",
+    "labels": [
+      "Quadriceps",
+      "Adductors",
+      "Posterior transition"
+    ],
+    "observation": "The quadriceps lie in front, the adductors on the inner side and the hamstrings behind.",
+    "design": "Trace the rows from the pelvis to just above the knee. When reducing density on the inner thigh, check for tension along adjacent rows.",
+    "pose": "Raise the knee and move the leg out to the side. Watch for unwanted pull on the inner thigh."
+  },
+  {
+    "number": 16,
+    "title": "Knee",
+    "scene": "16 · Knee",
+    "angle": "Front",
+    "file": "17.png",
+    "labels": [
+      "Patella",
+      "Vasti",
+      "Tibial tuberosity"
+    ],
+    "observation": "The quadriceps tendon meets the upper patella. The patellar ligament continues below it.",
+    "design": "Find the path around the kneecap that preserves its volume. Locate where the curvature eases on each side before adding more rings.",
+    "pose": "Test a walking pose and a deep bend. Compare stretching and flattening at the front of the knee."
+  },
+  {
+    "number": 17,
+    "title": "Back of the knee",
+    "scene": "17 · Back of the knee",
+    "angle": "Back",
+    "file": "18.png",
+    "labels": [
+      "Hamstrings",
+      "Gastrocnemius",
+      "Central hollow"
+    ],
+    "observation": "The hamstrings form the upper borders of the popliteal fossa. The two heads of the gastrocnemius form its lower borders.",
+    "design": "Separate the central band that folds from the paths that turn out to the sides. Keep the hollow shallow where the surface is soft.",
+    "pose": "Flex the knee. Check for overlapping faces and horizontal creases converging at a single point."
+  },
+  {
+    "number": 18,
+    "title": "Calf",
+    "scene": "18 · Calf",
+    "angle": "Rear three-quarter",
+    "file": "19.png",
+    "labels": [
+      "Gastrocnemius",
+      "Soleus",
+      "Lateral transition"
+    ],
+    "observation": "The soleus lies beneath the gastrocnemius. The front of the shin follows a different direction.",
+    "design": "Allow the silhouette to peak at a different height on each side. Adjust the spacing along the taper in a rear three-quarter view.",
+    "pose": "Bend and straighten the knee. Watch the volume change where the upper calf meets the hollow behind the knee."
+  }
+]

@@ -1,0 +1,362 @@
+diff --git a/skills/quadloom/SKILL.md b/skills/quadloom/SKILL.md
+index 9ce8915..39d2993 100644
+--- a/skills/quadloom/SKILL.md
++++ b/skills/quadloom/SKILL.md
+@@ -5,6 +5,10 @@ description: Hand-build a quad retopology of a high-poly mesh in Blender - plan
+ 
+ # QuadLoom: hand-built quad retopology
+ 
++The body skill uses this local fork for editing. Plan the flow in the host first.
++Use `retopo.py assist start --design` to carry the regional rationale into planning, editing and review.
++Scores and acceptance apply to an editing round. Assess the body with `compare`, `pose` and `review` in the host.
++
+ Shape fidelity is part of every review: `get_stats` reports the two-way shape match (`shape_chamfer_rel`,
+ `shape_hausdorff95_rel`, `shape_normal_consistency`) and `shape_local`, the patches with the worst local
+ chamfer / hausdorff95 (each with a `view` + `xy` to find it on a render); the `shape_check` tool measures one
+@@ -35,13 +39,12 @@ blocks below it: `rt` prints them filled in.
+ 
+ ## The command
+ 
+-`rt` below means `python3 "<this skill's directory>/scripts/rt.py"` (quote it: the path may contain spaces).
++`rt` below means `python "<body-retopology>/scripts/retopo.py" assist` when embedded.
+ Every command except `start` and `tools` takes `--run <run dir>`. **Each command prints the exact next
+ commands with absolute paths. Copy them** instead of re-typing paths. `rt <command> --help` lists the flags.
+ 
+ Needs: Python ≥ 3.10 and Blender ≥ 3.6 (set `BLENDER_BIN` if it is not at the macOS default). The LLM gateway
+-is optional: it adds image-model plan overlays, `plan-auto` and a second-model critic. Configure it with the
+-`RETOPO_LLM_*` variables in the environment or in a `.env` file next to this SKILL.md.
++is optional. This local fork defaults to `--overlay none`. The manual workflow uses no gateway or keys.
+ 
+ Blender runs as a separate long-lived process reached over TCP on 127.0.0.1. If a sandbox blocks that (or
+ blocks launching Blender), run the `rt` commands with the sandbox relaxed / escalated permissions.
+diff --git a/skills/quadloom/references/cli.md b/skills/quadloom/references/cli.md
+index be36165..9983f6d 100644
+--- a/skills/quadloom/references/cli.md
++++ b/skills/quadloom/references/cli.md
+@@ -23,7 +23,9 @@ or export failure; `2` usage error or a command that doesn't fit the run's phase
+ | Command | What it does |
+ |---|---|
+ | `start MESH --run DIR` | Launches a detached Blender bridge (free port; exits by itself after `--idle-timeout` s idle, default 7200), resets its scene, imports the high poly (`HighPoly`), creates or `--resume`s the retopo (`Retopo`), computes target edge length = √(area / faces) and the mirror plane. Flags: `--faces --rounds --steps --views --resume --focus --port --ui --attach --idle-timeout`. Refuses a DIR that already holds a session. |
+-| `plan-render [--overlay auto\|gateway\|none]` | Renders `plan/high_<view>.png` (no grid), and `plan/overlay_prompt_<view>.txt` (`PLANNER_IMAGE_PROMPT` + `OVERLAY_EDIT`). `auto` (default) / `gateway`: the gateway image model draws the overlays; `none`: no overlays here. Writes `plan/planner_prompt.md`; prints how to add the missing overlays yourself, or the planner prompt when every view has one. |
++| `start ... --design FILE` | Pass the validated design rationale into planning, editing and review. |
++| `plan-render [--overlay auto\|gateway\|none]` | The default `none` writes local reference renders to `plan/high_<view>.png` and the brief to `plan/planner_prompt.md`. |
++| `tool … slide_path`, `rail_strip`, `open_panel`, `diagonal` | Move one connected path, join one strip of quads, open one patch after checking its face count, or fix a single diagonal. |
+ | `plan-overlay --view V IMAGE` / `--view V --remove` | Registers an overlay that the agent's own image generator (Codex `image_gen`) drew on `plan/high_<V>.png`: copied as is to `plan/plan_<V>.<ext>` (`.png .jpg .jpeg .webp`; no re-framing, no grid: overlays are a flow reference, never a coordinate source), added to the plan images and the planner prompt. Plan phase only; needs no Blender. |
+ | `plan-set FILE\|-` | Registers the plan JSON (tolerates code fences / surrounding prose) as `plan/plan.json`. In the plan phase it starts round 1 and prints the executor brief; later it only replaces the notes. `symmetry: "x"` makes the run build the +X half (`half = "+X"` in the metrics). |
+ | `plan-auto` | The gateway planner model writes the plan from the plan renders and overlays (`PLANNER_NOTES_SYSTEM`). |
+diff --git a/skills/quadloom/roles/critic.md b/skills/quadloom/roles/critic.md
+index 394f1f2..d42a8ea 100644
+--- a/skills/quadloom/roles/critic.md
++++ b/skills/quadloom/roles/critic.md
+@@ -66,6 +66,12 @@ fences. `CRITIC_SYSTEM` is used as-is, never formatted, because it contains a JS
+ The rubric and the reply format.
+ 
+ ```text
++For body work, report on the named anatomical region, its silhouette,
++highlight continuity and expected deformation. Separate observed deformation
++from inference. Never infer animation readiness from a neutral pose, nor
++excuse a local pinch because aggregate metrics improved. This verdict covers
++the editing session only. Body-level acceptance belongs to the host review.
++
+ You are a strict topology reviewer for production (animation/subdivision)
+ meshes. The retopo is being built BY HAND, region by region, so it may be
+ incomplete: judge the parts that exist, and say what to build next.
+diff --git a/skills/quadloom/roles/executor.md b/skills/quadloom/roles/executor.md
+index 2605158..a74a12b 100644
+--- a/skills/quadloom/roles/executor.md
++++ b/skills/quadloom/roles/executor.md
+@@ -65,6 +65,11 @@ The executor's standing instructions. Placeholders: `{high}` and `{retopo}` (obj
+ `{edge}` (target edge length), `{faces}`.
+ 
+ ```text
++For body work, preserve the host's Edge Flow Design. Verify the 3D path in
++front, side, back and oblique views before filling between paths. Preserve
++intentional folds and seams. Check how a moving highlight and joint motion
++would cross each pole. Report untested motion honestly. Metrics are clues.
++
+ You are a retopology artist building a quad mesh BY HAND in Blender through
+ the provided tools, one deliberate step at a time (no auto-remeshing).
+ Every turn must call exactly ONE tool — never reply with text alone (a one-line
+diff --git a/skills/quadloom/roles/planner.md b/skills/quadloom/roles/planner.md
+index 3c71590..61ea1d7 100644
+--- a/skills/quadloom/roles/planner.md
++++ b/skills/quadloom/roles/planner.md
+@@ -27,7 +27,7 @@ Who draws them:
+   4. If the result doesn't show this model with plan strokes on it (another object, no strokes, heavy
+      restyling), regenerate once; still unusable → `rt plan-overlay --run <run> --view <view> --remove`.
+   Don't fall back to the imagegen skill's CLI mode (it needs `OPENAI_API_KEY`) unless the user asks.
+-- **A configured LLM gateway** (any agent): the default `--overlay auto` lets the gateway image model draw
++- **A configured LLM gateway** (any agent): explicitly opting into `--overlay auto` lets the gateway image model draw
+   them from `PLANNER_IMAGE_PROMPT`.
+ - **Neither** (e.g. Claude Code without a gateway): skip them and plan from the renders.
+ 
+@@ -89,6 +89,12 @@ The planner's instructions and the plan JSON format (start of `plan/planner_prom
+ system prompt).
+ 
+ ```text
++For body work, follow the host's Edge Flow Design. In loops.description link
++each proposed 3D path to visible landmarks, the plane or highlight it should
++preserve and a pose that may strain it. Treat curvature and spacing as hypotheses.
++Explain pole placement under compression and stretch in poles.why. Separate
++scapular motion from the rib arc when the model calls for it. Keep the schema.
++
+ You are a senior topology artist planning a MANUAL retopology that will be
+ built step by step (no auto-remesher): key loops first, then extrude / bridge /
+ fill between them. You get gray renders of the high poly and the same views
+diff --git a/skills/quadloom/scripts/quadloom/blender/retopo_ops.py b/skills/quadloom/scripts/quadloom/blender/retopo_ops.py
+index 19bba0d..fa9832e 100644
+--- a/skills/quadloom/scripts/quadloom/blender/retopo_ops.py
++++ b/skills/quadloom/scripts/quadloom/blender/retopo_ops.py
+@@ -1736,3 +1736,131 @@ def _axis(axis: str) -> int:
+     if a not in ("X", "Y", "Z"):
+         raise ValueError(f"axis must be X, Y or Z, got {axis!r}")
+     return "XYZ".index(a)
++
++
++# 바디 리토폴로지용 편집. 한 호출은 한 경로, 한 띠, 한 구역 또는 한 면만 다룬다.
++def _path_vec(p):
++    _need(len(p) == 3 and all(math.isfinite(x) for x in p), "Supply finite 3D coordinates.")
++    return Vector(p)
++
++
++def _path_points(bm, points, surface, create=False, plane_x=None):
++    # 모델 단위와 무관하게 같은 상대 정밀도로 대응시킨다. 가까운 두 점을 임의로 합치지 않는다.
++    eps = surface.diag * 4e-5
++    _need(eps > 0 and (plane_x is None or math.isfinite(plane_x)), "Check the size and mirror plane.")
++    verts, tree, result = list(bm.verts), _kd(bm), []
++    for point in points:
++        p = _path_vec(point)
++        found = tree.find_range(p, eps) if tree else []
++        _need(len(found) < 2, "Multiple vertices overlap. Check the correspondence.")
++        if found:
++            v = verts[found[0][1]]
++        else:
++            _need(create, f"No existing vertex matches {point}.")
++            co = _path_project(surface, p, plane_x)
++            _need(all((co - a.co).length > eps for a in result), "New vertices would overlap.")
++            v = bm.verts.new(co)
++        _need(v not in result, "The same vertex appears twice on this path.")
++        result.append(v)
++    return result
++
++
++def _path_project(surface, p, plane_x):
++    co, _, dist = surface.nearest(p)
++    _need(co is not None and dist < surface.diag * 7e-5, "The requested position is too far from the reference.")
++    if plane_x is not None and abs(p.x - plane_x) <= surface.diag * 1e-7:
++        co.x = plane_x
++    return co
++
++
++def _path_result(bm, vs, surface):
++    bm.normal_update()
++    fs = {f for v in vs for f in v.link_faces}
++    edges = {e for v in vs for e in v.link_edges}
++    _need(all(len(e.link_faces) <= 2 and (not e.is_manifold or e.is_contiguous)
++              for e in edges), "Non-manifold connection or winding conflict.")
++    _need(all(f.calc_area() > surface.diag ** 2 * 1e-12 for f in fs)
++          and all(e.calc_length() > surface.diag * 1e-7 for e in edges), "A face or edge is degenerate.")
++    return dict(points=len(vs), incident_faces=len(fs), faces=len(bm.faces), vertices=len(bm.verts),
++                ngons=sum(len(f.verts) > 4 for f in fs))
++
++
++def slide_path(obj, target, points, to, plane_x=None):
++    """연결된 한 줄만 원형에 맞춰 옮긴다."""
++    _need(len(points) == len(to) and 1 <= len(to) <= 60, "Match the two point counts, up to 60 vertices.")
++    surface = _snapper(target)
++    with _edit(obj) as bm:
++        vs = _path_points(bm, points, surface)
++        _need(all(bm.edges.get((a, b)) for a, b in zip(vs, vs[1:])), "Move one connected path at a time.")
++        before = {f: f.normal.copy() for v in vs for f in v.link_faces}
++        shift = 0.0
++        for v, p in zip(vs, to):
++            p = _path_vec(p)
++            if (v.co - p).length <= surface.diag * 1e-7:
++                continue
++            co = _path_project(surface, p, plane_x)
++            shift = max(shift, (v.co - co).length)
++            v.co = co
++        result = _path_result(bm, vs, surface)
++        _need(all(f.normal.dot(n) > 0 for f, n in before.items()), "This move would reverse a face.")
++        return dict(result, max_displacement=shift)
++
++
++def open_panel(obj, target, points, seed, count):
++    """예상 면 수와 전체 외곽이 일치하는 닫힌 패치만 연다."""
++    _need(type(count) is int and count > 0 and len(points) >= 3, "Supply a closed path and the expected face count.")
++    surface = _snapper(target)
++    with _edit(obj) as bm:
++        vs = _path_points(bm, points, surface)
++        blocked = {bm.edges.get((a, b)) for a, b in zip(vs, vs[1:] + vs[:1])}
++        _need(None not in blocked and all(e.is_manifold for e in blocked), "Check the closed interior boundary.")
++        first, = _path_points(bm, [seed], surface)
++        _need(first not in vs and first.is_manifold and not first.is_boundary, "The seed must be strictly inside the boundary.")
++        room, stack = set(), list(first.link_faces)
++        while stack:
++            f = stack.pop()
++            if f in room:
++                continue
++            room.add(f)
++            _need(len(room) <= count, "The region exceeds the expected face count.")
++            stack.extend(g for e in f.edges if e not in blocked for g in e.link_faces if g not in room)
++        edges = {e for f in room for e in f.edges}
++        _need(len(room) == count and all(e.is_manifold and e.is_contiguous for e in edges)
++              and {e for e in edges if any(f not in room for f in e.link_faces)} == blocked,
++              "The face count or actual boundary differs. Check for existing openings.")
++        bmesh.ops.delete(bm, geom=list(room), context="FACES")
++        _need(all(e.is_valid and e.is_boundary for e in blocked), "The original boundary was not preserved.")
++        return dict(removed_faces=count, remaining_faces=len(bm.faces), boundary_edges=len(blocked))
++
++
++def rail_strip(obj, target, points, to, plane_x=None):
++    """대응하는 두 경로를 사각면 한 줄로 연결한다."""
++    _need(len(points) == len(to) and 2 <= len(to) <= 40, "Use two paths of equal length with 2 to 40 points each.")
++    surface = _snapper(target)
++    with _edit(obj) as bm:
++        left = _path_points(bm, points, surface, True, plane_x)
++        right = _path_points(bm, to, surface, True, plane_x)
++        _need(set(left).isdisjoint(right), "The paths overlap.")
++        for corners in zip(left, left[1:], right[1:], right):
++            _need(not bm.faces.get(corners), "This strip already exists.")
++            f = _face(bm, list(corners), surface)
++            _need(f and f.normal.dot(surface.nearest(f.calc_center_median())[1]) > 0,
++                  "The face points away from the reference.")
++        return dict(_path_result(bm, left + right, surface), added_faces=len(left) - 1)
++
++
++def diagonal(obj, target, points):
++    """삼각형이 허용된 경우에만 사각면 한 장의 분할 방향을 지정한다."""
++    _need(len(points) == 2, "Supply two opposite vertices.")
++    surface = _snapper(target)
++    with _edit(obj) as bm:
++        a, b = _path_points(bm, points, surface)
++        shared = set(a.link_faces) & set(b.link_faces)
++        _need(len(shared) == 1 and not bm.edges.get((a, b)), "Check the endpoints of the diagonal.")
++        face = shared.pop()
++        _need(len(face.verts) == 4, "Only quads can be split.")
++        bmesh.utils.face_split(face, a, b)
++        return _path_result(bm, [a, b], surface)
++
++
++__all__.extend(["slide_path", "open_panel", "rail_strip", "diagonal"])
+diff --git a/skills/quadloom/scripts/quadloom/blender_client.py b/skills/quadloom/scripts/quadloom/blender_client.py
+index 11c0219..87ce9db 100644
+--- a/skills/quadloom/scripts/quadloom/blender_client.py
++++ b/skills/quadloom/scripts/quadloom/blender_client.py
+@@ -199,8 +199,10 @@ class BlenderClient:
+             pass
+ 
+     def _port_open(self) -> bool:
++        # Windows에서는 닫힌 로컬 포트의 연결 거부가 약 2초 뒤에 돌아온다.
++        timeout = 4 if os.name == "nt" else 1
+         try:
+-            socket.create_connection((self.cfg.blender_host, self.cfg.blender_port), timeout=1).close()
++            socket.create_connection((self.cfg.blender_host, self.cfg.blender_port), timeout=timeout).close()
+             return True
+         except ConnectionRefusedError:
+             return False
+diff --git a/skills/quadloom/scripts/quadloom/session.py b/skills/quadloom/scripts/quadloom/session.py
+index 862258f..0d4c810 100644
+--- a/skills/quadloom/scripts/quadloom/session.py
++++ b/skills/quadloom/scripts/quadloom/session.py
+@@ -212,7 +212,7 @@ class Session:
+         user = PLANNER_NOTES_USER_MSG.format(n_renders=len(sources), renders=[Path(p).stem for p in sources],
+                                              overlays=[Path(p).stem for p in images],
+                                              target_faces=self.s["config"]["target_faces"])
+-        prompt = "\n\n".join([PLANNER_NOTES_SYSTEM.rstrip(), IMAGES.format(paths=_numbered(sources + images)),
++        prompt = "\n\n".join([PLANNER_NOTES_SYSTEM.rstrip(), *self.body_context(), IMAGES.format(paths=_numbered(sources + images)),
+                                user, PLAN_SUBMIT.format(cmd=self.cmd("plan-set"))]) + "\n"
+         path = Path(self.s["plan_dir"]) / "planner_prompt.md"
+         path.write_text(prompt, encoding="utf-8")
+@@ -257,6 +257,11 @@ class Session:
+         return "\n".join(warn + ["plan registered; round 1 starts.", "", self.brief()])
+ 
+     # -- texts ---------------------------------------------------------------
++    def body_context(self) -> list[str]:
++        """바디 도구가 확인한 원형과 부위별 설계를 모든 라운드에 함께 전달한다."""
++        design = self.s.get("body_design")
++        return [design["summary"]] if design else []
++
+     def brief(self, full: bool = True) -> str:
+         """The executor's instructions (full) or just this round's task."""
+         plan = self.plan()
+@@ -267,6 +272,7 @@ class Session:
+             parts.append(EXECUTOR_SYSTEM.format(high=HIGH, retopo=RETOPO, edge=self.s["target_edge"],
+                                                 faces=self.s["config"]["target_faces"],
+                                                 center=tuple(self.s["center"])))
++        parts.extend(self.body_context())
+         attached = label + ("\n" + IMAGES.format(paths=_numbered(ref)) if ref else "")
+         parts.append(EXECUTOR_ROUND_MSG.format(
+             plan=plan.brief() if full else f"(unchanged; `{self.cmd('brief')}` prints it)",
+@@ -324,7 +330,7 @@ class Session:
+         ref, label = plan.reference()
+         user = CRITIC_USER_MSG.format(n_ref=len(ref), label=label, stats=json.dumps(stats, indent=1),
+                                       plan=plan.brief(), build_log=self.build_log())
+-        return "\n\n".join([CRITIC_SYSTEM.rstrip(), IMAGES.format(paths=_numbered(list(ref) + renders)),
++        return "\n\n".join([CRITIC_SYSTEM.rstrip(), *self.body_context(), IMAGES.format(paths=_numbered(list(ref) + renders)),
+                             user, CRITIC_JSON_ONLY]) + "\n"
+ 
+     # -- rounds --------------------------------------------------------------
+@@ -426,6 +432,7 @@ def cmd_start(a: argparse.Namespace, prog: str) -> int:
+         if bad or not cfg.views:
+             raise SessionError(f"unknown view(s) {bad}; valid: {', '.join(VIEWS)}")
+     state = {"version": 1, "mesh": str(mesh), "resume": str(resume) if resume else None, "focus": a.focus,
++             "body_design": getattr(a, "body_design", None),
+              "config": {k: (list(getattr(cfg, k)) if k == "views" else getattr(cfg, k)) for k in CONFIG_FIELDS},
+              "port": a.port or _free_port(), "idle_timeout": a.idle_timeout, "phase": "plan", "round": 0,
+              "step": 0, "steps_used": 0, "task": "", "progress": [], "plan_dir": str(run / "plan"),
+@@ -908,6 +915,7 @@ def _parser(prog: str) -> argparse.ArgumentParser:
+                                    + ", ".join(VIEWS) + ")")
+     p.add_argument("--resume", help="continue from an earlier retopo mesh (e.g. runs/x/retopo.obj)")
+     p.add_argument("--focus", help="extra instruction for the first round (what to build first)")
++    p.add_argument("--design", help="Edge flow design JSON validated by the body tool")
+     p.add_argument("--port", type=pos_int, help="bridge port (default: a free one)")
+     p.add_argument("--ui", action="store_true", help="Blender with its UI, to watch the build")
+     p.add_argument("--attach", action="store_true",
+@@ -916,9 +924,9 @@ def _parser(prog: str) -> argparse.ArgumentParser:
+                    help=f"Blender exits after this many idle seconds (default {IDLE_TIMEOUT_S}; 0 = never)")
+ 
+     p = add("plan-render", cmd_plan_render, "render the high poly for planning (+ gateway edge-flow overlays)")
+-    p.add_argument("--overlay", choices=["auto", "gateway", "none"], default="auto",
++    p.add_argument("--overlay", choices=["auto", "gateway", "none"], default="none",
+                    help="who draws the edge-flow overlays here: the gateway image model "
+-                        "(gateway: required; auto, the default: when a gateway is configured), or none (you add "
++                        "(gateway: required; auto: when a gateway is configured), or none by default (you add "
+                         "your own with plan-overlay, e.g. Codex image_gen, or plan without)")
+     p = add("plan-overlay", cmd_plan_overlay, "register an edge-flow overlay drawn on a view's render by "
+             "your own image generator (a flow reference: kept as it is)")
+@@ -955,9 +963,13 @@ def _parser(prog: str) -> argparse.ArgumentParser:
+     return ap
+ 
+ 
+-def main(argv: list[str] | None = None, prog: str | None = None) -> None:
++def main(argv: list[str] | None = None, prog: str | None = None, design_loader=None) -> None:
+     prog = prog or "rt"
+     a = _parser(prog).parse_args(argv)
++    if a.cmd == "start" and a.design:
++        if not design_loader:
++            sys.exit("Pass the design via retopo.py assist start --design.")
++        a.body_design = design_loader(Path(a.design), Path(a.mesh))
+     logging.basicConfig(level=logging.WARNING, format="%(message)s", stream=sys.stderr)
+     try:
+         if a.cmd == "tools":
+diff --git a/skills/quadloom/scripts/quadloom/tools.py b/skills/quadloom/scripts/quadloom/tools.py
+index d7c91c5..2068ae8 100644
+--- a/skills/quadloom/scripts/quadloom/tools.py
++++ b/skills/quadloom/scripts/quadloom/tools.py
+@@ -338,3 +338,15 @@ def _rollback(ctx: ToolContext, tag: str) -> Observation:
+       ["summary"])
+ def _finish(ctx: ToolContext, summary: str = "") -> Observation:
+     return Observation(summary, done=True)
++
++
++# 엣지 플로우 설계를 한 요소씩 구현하는 바디 전용 편집 명령
++_paths = {"points": Vec3List("3D coordinates of the first path"), "to": Vec3List("Matching 3D coordinates on the other path"),
++          "plane_x": Num("X coordinate of the mirror plane, only when explicitly constrained")}
++forward("slide_path", "Move one connected row of existing vertices along the reference surface.", _paths, ["points", "to"])
++forward("open_panel", "After a checkpoint, open only the faces enclosed by a verified loop.",
++        {"points": Vec3List("Closed boundary without a repeated first point"), "seed": Vec3("Interior seed vertex away from the boundary"),
++         "count": Int("Expected face count")}, ["points", "seed", "count"])
++forward("rail_strip", "Join two aligned paths with one strip of quads.", _paths, ["points", "to"])
++forward("diagonal", "Split a single quad along a diagonal only if triangles are allowed.",
++        {"points": Vec3List("Two opposite vertices")}, ["points"])

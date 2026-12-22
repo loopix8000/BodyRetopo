@@ -1,0 +1,18 @@
+{
+  "scenes": 18,
+  "curve_objects": 79,
+  "geometry_equal": true,
+  "base": {
+    "vertices": 10582,
+    "edges": 21170,
+    "faces": 10590,
+    "quads": 10570,
+    "triangles": 20,
+    "ngons": 0,
+    "triangulated": 21160
+  },
+  "input_sha256": "3c121505651140ceb4d69fd1d8923f7788ffadd81672f5be14845a5f2c75c137",
+  "output_sha256": "113eff23807d79ef0258ebec594defca82a02ef0dd82768f1df850a1f0ec9b7a",
+  "max_source_deviation_mm": 0.0006478952127508819,
+  "display_lift_mm": 0.12
+}

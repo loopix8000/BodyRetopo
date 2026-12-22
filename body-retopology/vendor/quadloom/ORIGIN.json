@@ -1,0 +1,31 @@
+{
+  "upstream": "https://github.com/AidenZhao/QuadLoom",
+  "base": "ffaeb39a502a9037cbced269224f59f90348a63c",
+  "branch": "바디-리토폴로지",
+  "license": "MIT",
+  "changes": "Four local mesh edits, Windows bridge timeout, design and review guidance by role",
+  "files": {
+    "LICENSE": "5e55c5e0c5066e6313a719202f7f25dde401bafafb842fe1348099536f3ea69a",
+    "GUIDE.md": "98e905576c0e89359ce39edcd1b22650464aec392045af41d3fa372b68642f9b",
+    "references/cli.md": "48791ced28906a85f3a75e2b5df953ce923b5d96740330e51a86a968a33e4380",
+    "roles/common.md": "80afe8399d062133621884a021e80968195803600e5c9a12565ea021f41765a9",
+    "roles/critic.md": "e9a862839ab9de27f55d06b377996deaca7b1cdff25f4f7b2110f8b306bbb9d0",
+    "roles/executor.md": "44db1be020e4f047db92a03cb91c1f64bc6e49f855b067d0bc0bed1202b7af7f",
+    "roles/planner.md": "e8e23f4b324d3dfb6a61fac3fdf348a26ad79e239350440aff6afa1b18b36f6c",
+    "scripts/quadloom/__init__.py": "93960dd478e32f2cecc69e0b0c3a9ed81615633216f393cd02f59f6c88581b50",
+    "scripts/quadloom/agents/__init__.py": "342682b892a76ade42c6c9f8f922c9167d77b4f7553919bee2abb6f701cf0806",
+    "scripts/quadloom/agents/critic.py": "140fd4fd094920eba45a427757d26f1f5a0170289dd07b486092c12ddddcb4a3",
+    "scripts/quadloom/agents/planner.py": "0e8770236d13409512891107c47e4ca2705219fc2d8815cc45259f78b577f6cc",
+    "scripts/quadloom/blender/__init__.py": "0008aca5eb68786fbcddf1634ba4d7327c1894451adde898bde675a4b1c25979",
+    "scripts/quadloom/blender/bridge_server.py": "ab12e5344203a10016481436e31ac0e4576ed4ea1754f505c0d48dd48dfa0ba9",
+    "scripts/quadloom/blender/retopo_ops.py": "9485670cea7db387286b8c519e05ccefbc337b838c02b63164ccab27c276252e",
+    "scripts/quadloom/blender_client.py": "38e1412ae710ee45bf801cda98b73ab3f6a0e97929a6887906a793f4d3fa1f1a",
+    "scripts/quadloom/config.py": "4efcd77908d1b4f05e8a47524e0c10b35a1c20b275adfcb7d6c8e683191f8ef3",
+    "scripts/quadloom/llm.py": "6315de1d53d112e868cb99da5a162dd81f5c9f6883c11258529fbcfdc864f712",
+    "scripts/quadloom/prompts.py": "0343efd4618929180867f75f2e2b073ed515c0ea416763a26cbb39252e3a93e3",
+    "scripts/quadloom/session.py": "0a5f8dba4ffbdb0d0aa00c53e677a837a42ef23e4960f5a20788b8702df7c07d",
+    "scripts/quadloom/tools.py": "9fc4a07e2af4c30a30746eef1dbc085cf4a599257fe349d3c2db65028c9a8a2c",
+    "scripts/quadloom/trace.py": "b9701870651c2c1c3681350080f6507e9d597858fa5113846a8cb7fae31de02b",
+    "scripts/rt.py": "e04fc20f8d4238b5a024cd1bd8fc6949cb545ecb0757201af9ebb901bb23e45f"
+  }
+}

@@ -1,0 +1,33 @@
+﻿Region,Metric,Unit,v8,v10,Change (v10 - v8),Change from v8 (%),Change per 100 added torso faces,Change per 100 added full-body triangle equivalents
+Full body,Vertices,count,6381,6579,198,3.1029619,,
+Full body,Edges,count,12714,13118,404,3.1775995,,
+Full body,Quads,count,6330,6520,190,3.0015798,,
+Full body,Triangles,count,0,16,16,,,
+Full body,Total faces,count,6330,6536,206,3.2543444,,
+Full body,Triangle equivalents,count,12660,13056,396,3.1279621,,
+Torso,Quads,count,2686,2926,240,8.9352197,,
+Torso,Triangles,count,0,16,16,,,
+Torso,Total faces,count,2686,2942,256,9.530901,,
+Torso,Triangle equivalents,count,5372,5868,496,9.2330603,,
+Torso,Chest and upper back faces,count,1746,1710,-36,-2.0618557,,
+Torso,Ribs and waist faces,count,352,462,110,31.25,,
+Torso,Abdomen and pelvis faces,count,588,770,182,30.952381,,
+Eight directions combined,Mean silhouette error,mm,0.1344962,0.0780567,-0.0564394,-41.9635892,-0.0220466,-0.0142524
+Eight directions combined,95th percentile silhouette error,mm,0.3973953,0.2496868,-0.1477085,-37.1691548,-0.0576986,-0.0373001
+Front outline 0°,95th percentile silhouette error,mm,0.3289186,0.2773979,-0.0515208,-15.6636886,-0.0201253,-0.0130103
+Front three-quarter outline 45°,95th percentile silhouette error,mm,0.4259161,0.2065199,-0.2193963,-51.5116103,-0.0857017,-0.0554031
+Side outline 90°,95th percentile silhouette error,mm,0.2605376,0.1664899,-0.0940477,-36.0975554,-0.0367374,-0.0237494
+Rear three-quarter outline 135°,95th percentile silhouette error,mm,0.426436,0.2056271,-0.2208089,-51.7800839,-0.0862535,-0.0557598
+0°,Mean absolute brightness error,0~255,1.2693417,1.9753914,0.7060497,55.6232949,,
+45°,Mean absolute brightness error,0~255,1.2199192,1.9388498,0.7189306,58.9326407,,
+90°,Mean absolute brightness error,0~255,0.9294103,1.3187884,0.3893781,41.8951732,,
+135°,Mean absolute brightness error,0~255,1.0251832,1.312834,0.2876508,28.05848,,
+180°,Mean absolute brightness error,0~255,0.9110863,1.0392821,0.1281958,14.0706569,,
+225°,Mean absolute brightness error,0~255,1.0302998,1.1704766,0.1401768,13.6054356,,
+270°,Mean absolute brightness error,0~255,0.966477,1.1330608,0.1665838,17.2361929,,
+315°,Mean absolute brightness error,0~255,0.9585223,1.8384556,0.8799333,91.801029,,
+Eight-view mean,Mean absolute brightness error with saved normals,0~255,1.03878,1.4658923,0.4271124,41.1167309,0.1668408,0.1078567
+Eight-view mean,Mean absolute brightness error with mesh normals,0~255,1.6147559,1.4658923,-0.1488635,-9.2189502,-0.0581498,-0.0375918
+Highlight sample,Local brightness error against the high-poly reference (RMS),0~255,2.8194468,2.1895392,-0.6299076,-22.3415319,-0.2460577,-0.1590676
+Upper half of highlight sample,Local brightness error against the high-poly reference (RMS),0~255,1.2849916,1.7797844,0.4947928,38.5055288,,
+Lower half of highlight sample,Local brightness error against the high-poly reference (RMS),0~255,3.6990004,2.5049322,-1.1940682,-32.2808348,,

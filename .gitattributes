@@ -1,0 +1,7 @@
+# 원본 해시와 설치본 비교를 위해 파일의 줄바꿈을 그대로 보존한다.
+* -text
+*.blend binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.patch -diff
