@@ -108,6 +108,7 @@ assert sha(plates/"elbow.png")=="c6f3998152ad1b57c1c28dbeda7daec28e90f7a174859c9
 print("실루엣 표본 3,368개, 최대 개선 구간과 팔꿈치 원본 도판 대조 완료")
 editions={"en":("","English"),"ko":(".ko","한국어"),"ja":(".ja","日本語"),"zh-CN":(".zh-CN","简体中文")}
 media=[]
+elbow_hashes={sha(plates/"elbow.png")}
 for code,(suffix,language) in editions.items():
     rd=root/f"README{suffix}.md"
     links(rd)
@@ -128,7 +129,10 @@ for code,(suffix,language) in editions.items():
     imgs=re.findall(r'(?:src|href)="(docs/cards/[^"]+\.png)"', page)
     assert len(set(imgs))==8 and page.count('<img ')==9 and page.count('<details>')==3 and page.count('<table>')==3
     workflow=re.findall(r'src="docs/workflow/([^"]+\.png)"',page)
-    assert workflow==[f"shade-{code}.png",f"budget-{code}.png","elbow.png"]
+    assert workflow==[f"{kind}-{code}.png" for kind in ("shade","budget","elbow")]
+    elbow_hashes.add(sha(plates/workflow[-1]))
+    assert "docs/workflow/elbow.png" not in md
+    assert all(f"{tris:,}" in md for tris in (6520*2+16+2*14*2,6584*2+16))
     assert 'href="docs/workflow/silhouette.csv"' in page
     for name in workflow:
         with Image.open(plates/name) as im:
@@ -143,3 +147,5 @@ for code,(suffix,language) in editions.items():
     html=f'<!doctype html><html lang="{code}"><meta charset="utf-8"><base href="{root.as_uri()}/"><style>{style}</style><body>'+page+'</body></html>'
     (root/f"verification/README-{code}.html").write_text(html,encoding="utf8")
     print("언어별 링크·카드뉴스 이미지·측정값 32개 대조 완료",code)
+assert len(elbow_hashes)==1+len(editions)
+print("팔꿈치 도판의 네 언어판과 원본을 구분해 확인했습니다.")

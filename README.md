@@ -97,9 +97,9 @@ The local highlight test used the same region on both models. The wider brightne
 
 The tip of the elbow sits inside a shallow groove. In v11, we followed the existing edges around the groove and added an inner loop around the bony tip, or olecranon.
 
-![Six steps from locating the olecranon and its surrounding groove to connecting two loops and checking the rear-view normals](docs/workflow/elbow.png)
+![Six steps from locating the olecranon and its surrounding groove to connecting two loops and checking the rear-view normals](docs/workflow/elbow-en.png)
 
-<sub>The extra loop cost 14 quads per elbow. Mean normal error in the static rear view fell from 2.60° to 1.90°. The full-body total of 13,112 triangle equivalents includes the knee revisions in v11.</sub>
+<sub>The extra loop added 14 quads per elbow. Mean normal error in the static rear view fell from 2.60° to 1.90°. The full-body triangle count reached 13,112 after both elbow edits and 13,184 after the knee revisions in v11.</sub>
 
 ## Using the tool
 

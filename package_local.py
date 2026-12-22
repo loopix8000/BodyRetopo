@@ -27,7 +27,7 @@ def main():
         if file.suffix in (".csv",".png"):
             put(data,file.relative_to(ROOT),file.read_bytes())
     for language in ("en","ko","ja","zh-CN"):
-        for plate in ("shade","budget"):
+        for plate in ("shade","budget","elbow"):
             relative=f"docs/workflow/{plate}-{language}.png"
             put(data,relative,(ROOT/relative).read_bytes())
     for name in ("elbow.png","silhouette.csv"):
