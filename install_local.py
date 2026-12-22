@@ -24,8 +24,9 @@ def files(name):
         docs.append("agents/openai.yaml")
     docs.extend("scripts/"+s+".py" for s in ("body","checks","sections","parts","retopo","capture",
                                            "raster","metrics","visual","preview","design","report",
-                                           "features","project","sample","suggest","refs"))
-    docs.extend(["references/visual-library.md","references/proposals.md","references/body-v10.blend"])
+                                           "features","project","sample","suggest","refs","research"))
+    docs.extend(f"references/connectivity/{page:02}.png" for page in range(1,19))
+    docs.extend(["references/research.md","references/visual-library.md","references/proposals.md","references/body-v10.blend"])
     docs.extend("references/anatomy/"+file for file in ("Body-Surface-Atlas.blend",
                 "Body-Retopology-Atlas.pdf","catalog.json","index.html","Sources.md"))
     docs.extend(f"references/anatomy/{page:02}.png" for page in range(2,20))

@@ -1,4 +1,4 @@
 interface:
   display_name: "Body Retopology"
-  short_description: "Design edge flow and review shape, shading and joint motion"
-  default_prompt: "Use $body-retopology to design edge flow for this body, check the proposed paths against anatomy and joint motion, and compare regional heatmaps with matched renders."
+  short_description: "Research anatomy and topology for body edge flow design"
+  default_prompt: "Use $body-retopology to find anatomy references and comparable topology independently, adapt edge flow to this body, and check the result in matched views and poses."

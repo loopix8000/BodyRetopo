@@ -23,6 +23,8 @@ Set `$rt` as shown in the [run guide](run.md). Search by a region, a plate numbe
 3. Locate those features on the target. If the bony edge is barely visible, keep that transition soft. Check the highlight as the arm rises. Allow the path around the rib cage and the scapular path to follow different movements.
 4. In Blender, choose the numbered scene and alternate between its camera and free rotation. Each scene shares the same body. Hide the collection ending in `Surface curves` to see the untouched surface. Make edits on a copy.
 
+Run `python $rt research elbow` to pair a plate with its [connectivity study](research.md#paired-studies). The plate number matches its scene and connectivity file. Anatomy image filenames have an offset of one for the book cover. Use the returned paths.
+
 ## Plate index
 
 | Area | Plates |
@@ -40,7 +42,7 @@ Set `$rt` as shown in the [run guide](run.md). Search by a region, a plate numbe
 
 Compare the section loops with the oblique silhouette, ridges and valleys. A horizontal section crossing a fold can be tilted or moved. [Shape and sample candidates](proposals.md) may stop short, overlap or cross only in projection. Join selected paths at common 3D points. Check continuity again on the actual mesh.
 
-Open the [v10 overview](atlas.md) for the front, back and matched reflections. Use the broad views to see how paths carry across the body. Rebuild local decisions from the current character.
+Open the [v10 overview](atlas.md) for the front, back and matched reflections. The front and rear overview images show the torso through the upper thighs. Use the separate regional studies for knees and lower legs. Rebuild local decisions from the current character.
 
 ## A control for pose review
 

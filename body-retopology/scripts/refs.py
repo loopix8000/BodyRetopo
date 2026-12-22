@@ -13,7 +13,7 @@ KEYWORDS=[
  "어깨 견봉 삼각근 shoulder deltoid acromion 肩 三角筋 三角肌",
  "겨드랑이 액와 겨드랑 앞겨드랑 뒤겨드랑 axilla armpit axillary 脇の下 腋窩 腋窝",
  "가슴 흉곽 늑골 갈비 흉근 유방 chest breast ribs rib thorax ribcage 胸 胸郭 胸廓 肋骨",
- "등 견갑 날개뼈 견갑골 승모 척추 광배 scapula scapular back spine trapezius 肩甲骨 肩胛骨 背中 背部",
+ "등 견갑 날개뼈 견갑골 승모 척추 광배 scapula scapular back spine trapezius latissimus lats 肩甲骨 肩胛骨 背中 背部",
  "배 복부 배꼽 복직근 하복부 abdomen abdominal navel belly 腹部 へそ 肚脐",
  "허리 옆구리 늑골 갈비 복사근 flank waist rib 腰 脇腹 侧腰",
  "골반 서혜부 사타구니 장골 치골 고관절 pelvis pelvic groin hip 骨盤 骨盆 鼠径部 腹股沟",
@@ -51,21 +51,33 @@ def checked(file):
     return str(path)
 
 
-def find(query,stage=None):
+def match_regions(query):
     # 영문 복합 명칭과 짧은 한글·일본어·중국어 검색어 모두 같은 도판 번호를 사용한다.
     normalized=" ".join(query.lower().split())
-    for phrase,term in (("back of the knee","popliteal"),("upper arm","upperarm"),("shoulder blades","scapula"),
-                       ("shoulder blade","scapula"),("rib cage","ribcage"),("knee pit","popliteal")):
+    for phrase in ("back of the knee","back of knee","posterior knee","knee pit","무릎 뒤","무릎뒤",
+                   "膝の裏","膝裏","膝盖后侧","膝后侧","膝关节后方"):
+        normalized=normalized.replace(phrase," popliteal ")
+    for phrase,term in (("upper arms","upperarm"),("shoulder blades","scapula"),("upper arm","upperarm"),
+                        ("elbows","elbow"),("knees","knee"),("hips","hip"),("shoulders","shoulder"),
+                        ("glutes","gluteal"),("scapulae","scapula"),("shoulder blade","scapula"),
+                        ("rib cage","ribcage"),("肘の","肘 "),("膝の","膝 "),("肩の","肩 "),("膝关节","膝 ")):
         normalized=normalized.replace(phrase,term)
     tokens=re.findall(r"[가-힣a-z0-9ぁ-んァ-ヿ一-鿿]+",normalized)
     atlas=catalog()
     numbers={int(t) for t in tokens if t.isdigit()}
     parts=[r for r,words in zip(atlas,KEYWORDS) if r["number"] in numbers or match(words,tokens)]
+    return tokens,parts
+
+
+def find(query,stage=None):
+    tokens,parts=match_regions(query)
     phases=[stage] if stage else [k for k,(words,_) in STAGES.items() if match(words,tokens)]
     if not parts and not phases and tokens:
         raise ValueError("Unknown region. See refs --list for names and plate numbers.")
     if not parts and (not phases or phases==["design"]):
-        parts=atlas[:1]
+        if set(tokens).difference(STAGES["design"][0].split()):
+            raise ValueError("No matching plate. Use research for regions outside the atlas.")
+        parts=catalog()[:1]
     result=[]
     for row in parts:
         result.append(dict(role="Blender reference · "+row["scene"],image=checked(LIB/row["file"]),

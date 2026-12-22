@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
-from design import GLOBAL, read, read_design, review_form, sha, write
+from design import GLOBAL, read, read_design, research_notes, review_form, sha, write
 from metrics import Delta, LIGHTS, heat, strain, summarize
 from raster import Camera, Mesh, View, inside, sheet
 
@@ -231,6 +231,8 @@ def main(action, args, background):
     output = dict(schema=1,kind=action,scope=plan["scope"],design_sha256=sha(a.design),
                   ply_sha256=frame["ply_sha256"],angles=a.angles,size=a.size,pose_required=plan["pose_required"],
                   scale=frame["scale"], unit_scale=frame["unit_scale"])
+    if studies := research_notes(plan):
+        output["research"] = studies
     a.output.mkdir(parents=True, exist_ok=False)
     with TemporaryDirectory(dir=a.output, prefix="capture-") as temp:
         folder = Path(temp).resolve()

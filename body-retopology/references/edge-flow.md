@@ -27,13 +27,15 @@ Use the paths in the [run guide](run.md). Draft one record per area that needs i
 $env:PYTHONIOENCODING='utf-8'
 $design = Join-Path $job 'design.json'
 python $rt design --prepared $prep --init $design --regions 'Scapula' 'Ribs and flank' 'Pelvis and gluteal region'
+python $rt research --design $design
 ```
 
-Fill in `scope` and `constraints`, including budget, joins and locked data. Set `pose_required` to true when motion review is a delivery condition. Keep `ply_sha256` from the prepared reference. Use unique region names. The tool adds `Whole body` automatically. Each `bounds` is `[[xmin,ymin,zmin],[xmax,ymax,zmax]]` in working coordinates. Add an optional top-level `crop` in the same format for detail views. Boxes can overlap. Use explicit face assignments when counting a part's polygons.
+[Inspect sources and decide what transfers](research.md) before selecting the paths. Fill in `scope` and `constraints`, including budget, joins and locked data. Set `pose_required` to true when motion review is a delivery condition. Keep `ply_sha256` from the prepared reference. Use unique region names. The tool adds `Whole body` automatically. Each `bounds` is `[[xmin,ymin,zmin],[xmax,ymax,zmax]]` in working coordinates. Add an optional top-level `crop` in the same format for detail views. Boxes can overlap. Use explicit face assignments when counting a part's polygons.
 
 | Region field | What to record |
 |---|---|
 | `anatomy` | Visible landmarks and volumes, with uncertain interpretations identified. |
+| `references` and `reference_gaps` | Record the [source, decision and test](research.md#record-the-decision) for each inspected example. Describe unavailable evidence separately. |
 | `path` | Start, route, endpoint, junctions and pole placement in 3D. |
 | `shading` | The light, view and particular highlight, outline or hollow to preserve. |
 | `rigging` and `test_pose` | Expected compression, stretch, twist, weighting risks and poses to inspect. |
@@ -87,7 +89,7 @@ python $rt pose --prepared $prep --design $design --candidate "$job\body.blend" 
 
 Inspect the inside and outside arcs, volume, inversion and intersections. Blue shows shorter edges and red shows longer ones. The fifth and 95th percentiles help locate extremes. A region needs both bone movement and local edge-length change for recorded motion. A repeated frame or rigid move alone leaves that test unverified. Without a rig, skip `pose` and record expected risks.
 
-Fill the `review.json` created by `compare`. For the whole body and each region, write `anatomy`, `silhouette`, `shading`, `flow` and `reason`. Put inspected PNG filenames in `evidence`. Set `decision` to `keep`, `revise` or `pending`. For tested movement fill `motion`, `motion_decision` and `motion_evidence` with at least one matching image for each observed frame. Complete `budget`, `preserved` and `untested_motion` at the top level.
+Fill the `review.json` created by `compare`. Where `reference_check` appears, state what the target views showed for each planned test, what you kept or reversed and which checks remain unverified. For the whole body and each region, write `anatomy`, `silhouette`, `shading`, `flow` and `reason`. Put inspected PNG filenames in `evidence`. Set `decision` to `keep`, `revise` or `pending`. For tested movement fill `motion`, `motion_decision` and `motion_evidence` with at least one matching image for each observed frame. Complete `budget`, `preserved` and `untested_motion` at the top level.
 
 ```powershell
 python $rt review --report "$compare\report.json" --notes "$compare\review.json" --pose-report "$motion\report.json" --output "$job\decision.json"

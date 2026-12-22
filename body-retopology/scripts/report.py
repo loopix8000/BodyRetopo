@@ -90,6 +90,27 @@ def compare_table(r, angle=None):
     return table(["Shared pixels","Silhouette mismatch (%)","Mean depth error","Lighting RMS (%)","Local contrast RMS (%)"],rows)
 
 
+def research_panel(report):
+    if not report.get("research"):
+        return ""
+    out = ["<h2>Reference decisions</h2><p>These are design hypotheses. Check the images above before accepting them.</p>"]
+    for name, study in report["research"].items():
+        out.append(f"<details><summary><b>{escape(name)}</b></summary>")
+        for e in study["references"]:
+            source = escape(e["source"])
+            if source.startswith("https://"):
+                source = f'<a rel="noreferrer noopener" href="{source}">{source}</a>'
+            out.append(f'<p><small>{escape(e["kind"])} · {escape(e["decision"])}</small><br>'
+                       f'{source} · {escape(e["locator"])}<br>'
+                       f'<b>Observation</b> · {escape(e["observed"])}<br>'
+                       f'<b>Target decision</b> · {escape(e["transfer"])}<br>'
+                       f'<b>Test</b> · {escape(e["test"])}</p>')
+        if study["gaps"]:
+            out.append("<p>Unverified · "+escape(study["gaps"])+"</p>")
+        out.append("</details>")
+    return "".join(out)
+
+
 def html_report(path):
     r = read(path)
     kind = r["kind"]
@@ -148,7 +169,7 @@ def html_report(path):
         foot += ' &nbsp; <a href="measurements.csv">Measurements (CSV)</a>'
     keys = dict(TABS="".join(f'<button value="{k}" aria-pressed="{str(i==0).lower()}">{escape(v)}</button>'
                              for i,(k,v) in enumerate(tabs)),
-                SCOPE=escape(r["scope"]),COUNTS=intro,FOOT=foot,TABLES=tables)
+                SCOPE=escape(r["scope"]),COUNTS=intro,FOOT=foot,TABLES=tables+research_panel(r))
     options = "".join(f'<option value="{i:03}">{i}°</option>' for i in r["angles"])
     keys["SELECTS"] = levels + f'<label>Angle<select id="angle">{options}</select></label>'
     keys["FIRST"] = tabs[0][0]+"_"+("detail_" if levels else "") +f"{r['angles'][0]:03}.png"

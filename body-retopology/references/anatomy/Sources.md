@@ -18,6 +18,10 @@ The curves, layout and commentary are our interpretation. They suggest direction
 
 [Blender Studio on using base meshes](https://studio.blender.org/training/realistic-human-research/use-of-base-meshes/) · [Retopology](https://studio.blender.org/training/realistic-human-research/retopology/)
 
+## Connectivity studies
+
+The [paired studies](../research.md#paired-studies) use the same cameras and the same CC0 Blender Studio body credited above. Panel A projects our independent Bézier curves on the evaluated sculpture. Panel B projects edges directly from the original base mesh, including its intentional or incidental triangles. The camera is shared but subdivision can change the outline. No study assigns an intention to the original artist. External articles in the research guide are reading suggestions. Their images and meshes are not distributed here.
+
 ## Anatomy and terminology
 
 [Shoulder](https://www.ncbi.nlm.nih.gov/books/NBK536933/) · [Axilla](https://www.ncbi.nlm.nih.gov/books/NBK547723/) · [Scapula](https://www.ncbi.nlm.nih.gov/books/NBK538319/) · [Abdomen](https://www.ncbi.nlm.nih.gov/books/NBK553104/) · [Pelvis](https://www.ncbi.nlm.nih.gov/books/NBK519524/) · [Gluteal fold](https://pubmed.ncbi.nlm.nih.gov/18338103/) · [Elbow](https://www.ncbi.nlm.nih.gov/books/NBK532948/) · [Forearm](https://www.ncbi.nlm.nih.gov/books/NBK545260/) · [Thigh](https://www.ncbi.nlm.nih.gov/books/NBK500008/) · [Patella](https://www.ncbi.nlm.nih.gov/books/NBK519534/) · [Popliteal fossa](https://www.ncbi.nlm.nih.gov/books/NBK532891/) · [Gastrocnemius](https://www.ncbi.nlm.nih.gov/books/NBK532946/)

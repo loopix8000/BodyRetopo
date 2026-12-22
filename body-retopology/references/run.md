@@ -53,7 +53,7 @@ python $rt sections $prep --point 0 0 -65 --normal 0 0 1 --step 10 --count 12 --
 
 Set `point` and `normal` in working space. The plane advances by `step` along its unit normal for `count` sections. For each connected contour, inspect closure, length, the length-weighted center and coordinate extrema. A plane through a vertex can shift slightly. Use the actual plane reported. Locate tiny islands and open arcs in the scene.
 
-Set each plane perpendicular to the local limb. Compare lengths and spacing before committing to an edge count. Check the transition from two thighs to one pelvis at several levels. Use [shape or sample analysis](proposals.md) if useful, then complete the [design and preview](edge-flow.md#design-and-preview) before building faces.
+Set each plane perpendicular to the local limb. Compare lengths and spacing before committing to an edge count. Check the transition from two thighs to one pelvis at several levels. For new routing decisions, run `python $rt research shoulder` with the relevant region and [inspect local and external examples](research.md). Use [shape or sample analysis](proposals.md) if useful, then complete the [design and preview](edge-flow.md#design-and-preview) before building faces.
 
 ## Edit with QuadLoom
 

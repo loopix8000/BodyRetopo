@@ -68,6 +68,7 @@ def main(args):
   inspect / prepare / resume   Inspect inputs and set up a shared coordinate frame
   sections                     Measure cross-sections of the reference
   refs                         Find anatomy plates, surface curves and case studies
+  research                     Plan anatomy and topology searches and locate matched views
   suggest                      Propose paths from a sculpt or an artist sample
   adopt                        Add reviewed paths to a new design
   design                       Draft and validate a regional edge flow plan
@@ -96,6 +97,9 @@ Use COMMAND --help for detailed options.""")
         return background("parts.py", *tail)
     if action == "sections":
         return subprocess.run([sys.executable, str(HERE/"sections.py"), *tail]).returncode
+    if action=="research":
+        import research
+        return research.main(tail)
     if action=="refs":
         import refs
         return refs.main(tail)

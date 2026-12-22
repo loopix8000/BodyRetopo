@@ -4,6 +4,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
+from urllib.parse import urlsplit
 
 INTENT = ("anatomy", "path", "shading", "rigging", "test_pose", "choice")
 OBSERVE = ("anatomy", "silhouette", "shading", "flow", "reason")
@@ -44,6 +45,34 @@ def box(bounds, label):
         raise ValueError(label + " needs [minimum XYZ, maximum XYZ] in work coordinates.")
 
 
+def check_references(region):
+    # 후보 URL이나 검색 결과를 관찰 기록으로 승격하지 않는다. 이전 설계 파일도 계속 읽는다.
+    entries = region.get("references", [])
+    name = region["name"]
+    if not isinstance(entries, list) or not isinstance(region.get("reference_gaps", ""), str):
+        raise ValueError(name + " needs a list of references and a text note for gaps.")
+    for e in entries:
+        if not isinstance(e, dict) or e.get("kind") not in ("anatomy", "topology"):
+            raise ValueError(name + " needs an anatomy or topology reference.")
+        if e.get("decision") not in ("adapt", "reject"):
+            raise ValueError(name + " needs an adapt or reject decision for each inspected reference.")
+        for key in ("source", "locator", "observed", "transfer", "test"):
+            if not filled(e.get(key)):
+                raise ValueError(name + " needs a reference field · " + key)
+        source = e["source"]
+        url = urlsplit(source)
+        local = source.startswith("local:") and filled(source[6:])
+        web = (source.startswith("https://") and url.hostname and url.username is None
+               and not any(c.isspace() for c in source))
+        if not (local or web) or any(ord(c)<32 for c in source):
+            raise ValueError(name + " needs a direct HTTPS source or a local: study label.")
+
+
+def research_notes(plan):
+    return {r["name"]: dict(references=r.get("references", []), gaps=r.get("reference_gaps", ""))
+            for r in plan["regions"] if r.get("references") or r.get("reference_gaps")}
+
+
 def read_design(path, frame=None):
     plan = read(path)
     if not isinstance(plan, dict) or plan.get("schema") != 1 or not filled(plan.get("scope")):
@@ -65,6 +94,7 @@ def read_design(path, frame=None):
         if not filled(name) or name.strip() in seen or name.strip() != name:
             raise ValueError("Use unique, trimmed region names. Whole body is reserved.")
         seen.add(name)
+        check_references(r)
         box(r.get("bounds"), name)
         if frame and any(b <= c or a >= d for a,b,c,d in zip(*r["bounds"], *frame["work_bounds"])):
             raise ValueError(name + " lies outside the reference bounds.")
@@ -84,19 +114,28 @@ def summary(plan):
     for r in plan["regions"]:
         lines.append(f"{r['name']} · {r['anatomy']} / {r['path']} / {r['shading']} / "
                      f"{r['rigging']} / {r['test_pose']} / {r['choice']}")
+        for e in r.get("references", []):
+            lines.append(f"  {e['kind']} · {e['decision']} · {e['observed']} / {e['transfer']} / Test · {e['test']}")
+        if r.get("reference_gaps"):
+            lines.append("  Unverified · " + r["reference_gaps"])
     return "\n".join(lines)
 
 
 def template(frame, names):
     return dict(schema=1, scope="", constraints="", pose_required=False, ply_sha256=frame["ply_sha256"],
-                regions=[dict(name=name, bounds=None, guides=[], **dict.fromkeys(INTENT, "")) for name in names])
+                regions=[dict(name=name, bounds=None, guides=[], references=[], reference_gaps="",
+                              **dict.fromkeys(INTENT, "")) for name in names])
 
 
 def review_form(report, report_path):
-    return dict(report_sha256=sha(report_path), budget="", preserved="", untested_motion="",
+    notes = dict(report_sha256=sha(report_path), budget="", preserved="", untested_motion="",
                 regions={name: dict.fromkeys(OBSERVE, "") | dict(decision="pending", evidence=[], motion="",
                                                                motion_decision="pending", motion_evidence=[])
                          for name in report["regions"]})
+    for name, study in report.get("research", {}).items():
+        if study["references"]:
+            notes["regions"][name]["reference_check"] = ""
+    return notes
 
 
 def assess(report_path, notes_path, pose_path=None):
@@ -135,6 +174,8 @@ def assess(report_path, notes_path, pose_path=None):
         for key in OBSERVE:
             if not filled(r.get(key)):
                 pending.append(name + " needs an observation for " + key)
+        if report.get("research", {}).get(name, {}).get("references") and not filled(r.get("reference_check")):
+            pending.append(name + " needs a comparison of the reference decision with the target result.")
         # 통계가 있어도 실제로 본 각도와 그림을 명시해야 한다.
         observed = r.get("evidence")
         allowed = report["regions"][name]["images"]
@@ -188,6 +229,7 @@ def main(action, args):
         if a.init:
             write(a.init, template(f, a.regions))
             print("Design draft", a.init, "· Work bounds", f["work_bounds"])
+            print("Before placing guides, use research --design", a.init, "and inspect the sources.")
         else:
             print(summary(read_design(a.check, f)))
         return 0

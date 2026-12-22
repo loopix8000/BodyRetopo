@@ -28,6 +28,10 @@ Supply a high-poly body. The tool traces changes in width, ridges, valleys and p
 **Start from an artist’s sample**  
 Supply a mesh or guide curves with the flow you want. The tool fits the paths to the new surface while keeping their junctions and connections. It flags large shifts and possible jumps to a neighboring surface for review.
 
+**No sample needed**
+
+The agent looks up anatomy and comparable topology, then checks how each idea fits the character’s shape, shading and motion. It records what it used or rejected and why. With web access disabled, it can still compare landmarks and real mesh edges in [18 paired studies](body-retopology/references/research.md#paired-studies).
+
 ## Torso redesign · v8 and v10
 
 We built two meshes around the same sculpt and compared **ripples in the shading** and **how closely each silhouette followed the sculpt**. An artist designed the edge flow in v8 with AI assistance. For v10, AI proposed the layout and the artist directed the corrections.
