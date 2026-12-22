@@ -26,6 +26,13 @@ def main():
     for file in (ROOT/"docs/cards").iterdir():
         if file.suffix in (".csv",".png"):
             put(data,file.relative_to(ROOT),file.read_bytes())
+    for language in ("en","ko","ja","zh-CN"):
+        for plate in ("shade","budget"):
+            relative=f"docs/workflow/{plate}-{language}.png"
+            put(data,relative,(ROOT/relative).read_bytes())
+    for name in ("elbow.png","silhouette.csv"):
+        relative="docs/workflow/"+name
+        put(data,relative,(ROOT/relative).read_bytes())
     for name in ("README.md","README.ko.md","README.ja.md","README.zh-CN.md"):
         put(data,name,(ROOT/name).read_bytes())
     put(data,"QuadLoom/LICENSE",(REPO/"LICENSE").read_bytes())

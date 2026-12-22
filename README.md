@@ -28,9 +28,20 @@ Supply a high-poly body. The tool traces changes in width, ridges, valleys and p
 **Start from an artist’s sample**  
 Supply a mesh or guide curves with the flow you want. The tool fits the paths to the new surface while keeping their junctions and connections. It flags large shifts and possible jumps to a neighboring surface for review.
 
-## Highlights across the lower back
+## Torso redesign · v8 and v10
 
-Follow the broad highlight from the waist to the top of the hips. With the camera and lighting held fixed, the lower part of the highlight shows less rippling in v10.
+We built two meshes around the same sculpt and compared **ripples in the shading** and **how closely each silhouette followed the sculpt**. An artist designed the edge flow in v8 with AI assistance. For v10, AI proposed the layout and the artist directed the corrections.
+
+### Smoother shading across the lower back
+
+In v8 the highlight broke into small ripples just above the gluteal cleft. In v10 we routed two nested U-shaped paths along the spine and gave the pelvic rim and each gluteal mass separate edge paths.
+
+![Six panels trace the sculpt, surface curvature, 3D guides and mesh through to matched v8 and v10 highlights and error maps.](docs/workflow/shade-en.png)
+
+The dashed ellipses in 05 and 06 mark the same area. Red indicates a larger brightness difference from the sculpt. Rippling eased in the lower half of the sample, while error increased in the upper half.
+
+<details>
+<summary>View the original v8 and v10 renders under matching lights</summary>
 
 <table>
   <tr><th width="50%">v8</th><th width="50%">v10</th></tr>
@@ -42,9 +53,18 @@ Follow the broad highlight from the waist to the top of the hips. With the camer
 
 <sub>Blender EEVEE · Rear three-quarter view, 143° · Local brightness error (RMS) against the sculpt fell from 2.82 to 2.19. Error decreased in the lower half of the sample and increased in the upper half.</sub>
 
-## Where the faces went
+</details>
 
-The redesign uses fewer faces on the chest and upper back and more between the lower ribs and pelvis. Look at the arch under the rib cage and the split from the lower abdomen into the legs.
+### Why we added faces around the waist and pelvis
+
+The silhouette widens from the waist to the pelvis. We placed edges closer together through this transition to follow the curve in oblique views. We removed 36 faces across the chest and upper back, added 110 around the ribs and waist, and added 182 across the abdomen and pelvis.
+
+![Regional face counts and silhouette error by height across eight views. The yellow band marks the largest drop in mean error.](docs/workflow/budget-en.png)
+
+The torso face count rose by 9.5% and mean silhouette error fell by 42.0% across eight views. The yellow band on the pelvis marks the largest reduction, at a height of 580–585 mm.
+
+<details>
+<summary>View the original front views of the edge flow</summary>
 
 <table>
   <tr><th width="50%">v8</th><th width="50%">v10</th></tr>
@@ -56,18 +76,30 @@ The redesign uses fewer faces on the chest and upper back and more between the l
 
 <sub>Torso faces 2,686 → 2,942 · Mean silhouette error across eight directions 0.1345 → 0.0781 mm · Full-body triangle equivalents 12,660 → 13,056</sub>
 
+</details>
+
 <details>
 <summary>How the original comparison was measured</summary>
 
-These are the original renders and measurements from the torso R&D series. An artist designed the v8 edge flow with AI assistance. For v10, AI proposed the flow and an artist directed the corrections. The comparison documents those two builds. It does not measure the relative performance of the two input modes above.
+These renders and measurements come from the torso R&amp;D series. They compare two specific builds. The study did not benchmark the tool’s two input modes.
+
+Panel 03 reconstructs the guides from actual v10 edge coordinates. We sampled the silhouette every 0.5 mm from 535 to 745 mm. The graph averages those samples in 5 mm bands. Mean error in the highlighted band fell from 0.420 to 0.185 mm.
 
 Both bodies were measured in a static T-pose. Torso counts include faces whose centers lie within 90 mm of the midline at heights of 535–805 mm. The v10 torso contains 2,926 quads and 16 triangles. Silhouette measurements cover eight directions at 421 heights where the arms do not obscure the outline.
 
 The local highlight test used the same region on both models. The wider brightness comparison depends on normals. Across eight views, mean absolute brightness error was 1.04 for v8 with transferred normals and 1.47 for v10 with mesh normals. With mesh normals on both, the values were 1.61 and 1.47. This case study did not measure deformation under a rig or GPU cost.
 
-[v8 local heatmap](docs/cards/ripple_v8.png) · [v10 local heatmap](docs/cards/ripple_v10.png) · [All 32 measurements](docs/cards/measurements.csv)
+[v8 local heatmap](docs/cards/ripple_v8.png) · [v10 local heatmap](docs/cards/ripple_v10.png) · [All 32 measurements](docs/cards/measurements.csv) · [All 3,368 silhouette samples](docs/workflow/silhouette.csv)
 
 </details>
+
+## Applying the workflow to a joint · v11 elbow
+
+The tip of the elbow sits inside a shallow groove. In v11, we followed the existing edges around the groove and added an inner loop around the bony tip, or olecranon.
+
+![Six steps from locating the olecranon and its surrounding groove to connecting two loops and checking the rear-view normals](docs/workflow/elbow.png)
+
+<sub>The extra loop cost 14 quads per elbow. Mean normal error in the static rear view fell from 2.60° to 1.90°. The full-body total of 13,112 triangle equivalents includes the knee revisions in v11.</sub>
 
 ## Using the tool
 

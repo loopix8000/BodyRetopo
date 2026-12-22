@@ -93,6 +93,19 @@ for kind in ("from-shape","from-sample"):
     else:
         assert not r["sample"]
 print("두 입력 경로와 공유 정점 검증 완료")
+plates=root/"docs/workflow"
+profiles=measurements(plates/"silhouette.csv")
+assert profiles[1:]==measurements(art.parent/"profiles_full.csv")[1:]
+samples=[[float(x) for x in row] for row in profiles[1:]]
+assert len(samples)==3368 and {(r[0],r[1]) for r in samples}=={(535+i/2,j*45) for i in range(421) for j in range(8)}
+def means(rows):
+    return [sum(r[i] for r in rows)/len(rows) for i in (5,6)]
+assert [round(v,4) for v in means(samples)]==[.1345,.0781]
+bins={h:means([r for r in samples if h<=r[0] and (r[0]<h+5 or h==740)]) for h in range(535,745,5)}
+assert max(bins,key=lambda h:bins[h][0]-bins[h][1])==580
+assert [round(v,3) for v in bins[580]]==[.420,.185]
+assert sha(plates/"elbow.png")=="c6f3998152ad1b57c1c28dbeda7daec28e90f7a174859c9225c1df61fddb65eb"
+print("실루엣 표본 3,368개, 최대 개선 구간과 팔꿈치 원본 도판 대조 완료")
 editions={"en":("","English"),"ko":(".ko","한국어"),"ja":(".ja","日本語"),"zh-CN":(".zh-CN","简体中文")}
 media=[]
 for code,(suffix,language) in editions.items():
@@ -113,11 +126,20 @@ for code,(suffix,language) in editions.items():
         assert not re.search("[가-힣]",md.replace(menu,"")+str(data))
     page=MarkdownIt("commonmark",{"html":True}).render(md)
     imgs=re.findall(r'(?:src|href)="(docs/cards/[^"]+\.png)"', page)
-    assert len(set(imgs))==8 and page.count('<img ')==6 and '<details>' in page and page.count('<table>')==3
+    assert len(set(imgs))==8 and page.count('<img ')==9 and page.count('<details>')==3 and page.count('<table>')==3
+    workflow=re.findall(r'src="docs/workflow/([^"]+\.png)"',page)
+    assert workflow==[f"shade-{code}.png",f"budget-{code}.png","elbow.png"]
+    assert 'href="docs/workflow/silhouette.csv"' in page
+    for name in workflow:
+        with Image.open(plates/name) as im:
+            assert im.size==(2160,2260 if name.startswith('budget') else 2700)
+            assert (plates/name).stat().st_size>500000
+            im.verify()
     if not media:
         media=imgs
     assert imgs==media
     style="body{max-width:900px;margin:10px auto;font:16px/1.65 'Segoe UI','Yu Gothic','Microsoft YaHei',sans-serif;color:#253041}body:lang(ko){font-family:'Segoe UI','Malgun Gothic',sans-serif;word-break:keep-all}table{width:100%;border-collapse:collapse}td,th{padding:6px;border:1px solid #dae2e5}img{height:auto}small,sub{color:#566571}a{color:#157b8f}"
+    style+="img{max-width:100%}summary{cursor:pointer}details{margin:12px 0}h2{margin-top:32px;border-bottom:1px solid #dae2e5}h3{margin:25px 0 0}"
     html=f'<!doctype html><html lang="{code}"><meta charset="utf-8"><base href="{root.as_uri()}/"><style>{style}</style><body>'+page+'</body></html>'
     (root/f"verification/README-{code}.html").write_text(html,encoding="utf8")
     print("언어별 링크·카드뉴스 이미지·측정값 32개 대조 완료",code)
